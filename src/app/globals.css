@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Crisp institutional light surfaces (inspired by user's clean portal screenshots) */
+  --color-canvas: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-subtle: #eef2f7;
+  --color-line: #e4e9f1;
+  --color-line-strong: #cdd5e1;
+
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-soft: #64748b;
+
+  /* Royal navy & cobalt brand accents */
+  --color-navy: #0e1e4d;
+  --color-navy-mid: #17348a;
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-brand-tint: #eff4ff;
+
+  /* Clean semantic status tones */
+  --color-forest: #0f766e;
+  --color-forest-tint: #e8f7f5;
+  --color-emerald: #15803d;
+  --color-emerald-tint: #eaf8ef;
+  --color-amber: #b45309;
+  --color-amber-tint: #fef5e7;
+  --color-brick: #b91c1c;
+  --color-brick-tint: #fef0f0;
+  --color-slate-lock: #334155;
+  --color-slate-tint: #f1f5f9;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background-color: #f5f7fb;
+  color: #0f172a;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-surface {
+  background: radial-gradient(120% 100% at 80% 10%, #1d3fa0 0%, #12286b 46%, #0b183d 100%);
+}
+
+.card-soft {
+  background-color: #ffffff;
+  border: 1px solid #e4e9f1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
