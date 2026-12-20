@@ -79,7 +79,20 @@ This log documents how we deliberately scoped, steered, tested, and revised the 
 - **Demo Case sharpness fix:** Moved `DM-03` (`Design Systems Clinic`) preferred slot from `S2` to `S3` so `V2` (`Mini Conference Room`, 120 seats) is open alongside `V3` (220 seats) when `V1` closes. The solver now explicitly logs *"Mini Conference Room (120 seats) rejected — below 200 required"* and added an automated assertion for it in `scripts/verify-solver.ts`.
 - **Product polish:** Added custom SVG favicon (`src/app/icon.svg`), branded `not-found.tsx`, visual Budget Allocation Flow bar on `/resources?tab=budget`, and remaining-budget / free-volunteer / impact chips on every `/simulator` step card.
 
-## 7. Verification Results
+## 7. Revision G — Live Demo Feedback, Vercel Deployment & CVE Fix
+- **UX bug caught during manual review:** On `/resources?tab=audit`, clicking **`Load Demo Case`** silently updated the active scenario in the sidebar without any immediate visual confirmation right inside the card.
+  - **Fix:** Added a green **`Active`** badge, **`View on Simulator →`** & **`Switch to Full Fest`** buttons, and an inline **Live Solver Result** box displaying the exact `DM-02` outcome right inside the card (plus a matching green success banner for custom JSON import).
+- **Deployment issue caught on Vercel:** First deploy compiled all 10/10 pages cleanly but failed because `next@15.5.0` triggered the `CVE-2025-66478` security warning/block.
+  - **Fix:** Upgraded `next` to patched **`15.5.31`** (commit `a9390b0`), re-verified `npm run build` (`10/10` pages, 0 errors), pushed to GitHub `main`, and deployed cleanly to production on Vercel in **47 seconds**.
+
+## 8. Final Verification Results (Live Production)
+- **Live URL:** https://tarang-crisis-manager-pi.vercel.app
+- **Public Repo:** https://github.com/cse2024b01011225/Tarang-crisis_manager
+- **Deployed App Commit:** `a9390b0`
 - `npx tsc --noEmit` — **0 errors**
-- `scripts/verify-solver.ts` — **PASS** (`tarang-26`: 30 events, 10 venues, 50 volunteers, 5,000 attendees, 7 steps solved in **~40 ms**, 100% feasible with exact ledger consistency; `demo-case`: `DM-02` confirmed moving `V1 → V3` inside ₹3,50,000 and explicitly logging 120-seat room rejection)
-- `npm run build` & live multi-route HTTP verification — **verified**
+- `scripts/verify-solver.ts` — **PASS** (`tarang-26`: 30 events, 10 venues, 50 volunteers, 5,000 attendees, 7 steps, 100% feasible with exact ledger consistency; `demo-case`: `DM-02` confirmed moving `V1 → V3` inside ₹3,50,000 and explicitly logging 120-seat room rejection)
+- Live HTTP checks against Vercel (`https://tarang-crisis-manager-pi.vercel.app`):
+  - `GET /`, `/overview`, `/schedule`, `/simulator`, `/resources`, `/icon.svg` — **all `200 OK`**
+  - `GET /api/crisis-manager` — returns `tarang-26, demo-case`
+  - `POST /api/crisis-manager` (`tarang-26`) — **`feasible: true`, 22/30 active, `₹3,43,500` spend, `₹6,500` remaining (`66.94 ms`)**
+  - `POST /api/crisis-manager` (`demo-case`) — **`feasible: true`, `DM-02` moved to `V3` (220 seats), rejecting 120-seat room**

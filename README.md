@@ -4,8 +4,9 @@
 
 A clear, human-friendly operations planner for keeping a **5,000-attendee, 50-volunteer, 10-venue, 30-event** college festival running within a **₹5,00,000** budget as disruptions hit sequentially. Zero external LLM APIs — deterministic constraint solver solves all steps in **~40 ms** and independently audits every rule.
 
-- **Live URL:** _Add your deployed Vercel URL here after deploying_
-- **Deployed Commit:** _Run `git rev-parse --short HEAD` and paste here_
+- **Live URL:** https://tarang-crisis-manager-pi.vercel.app
+- **Deployed App Commit:** `a9390b0` (Next.js `15.5.31`, patched `CVE-2025-66478`)
+- **Public GitHub Repo:** https://github.com/cse2024b01011225/Tarang-crisis_manager
 - **AI Usage Log:** [`PROMPTS.md`](./PROMPTS.md)
 
 ---
